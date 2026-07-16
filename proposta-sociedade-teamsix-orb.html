@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TeamSix · Proposta de Sociedade · Orb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================
+   THEME — TEAMSIX (lime on black)
+   =========================================== */
+:root {
+    --bg-0: #050505;
+    --bg-1: #0c0c0c;
+    --bg-2: #141414;
+
+    --ink-0: #ffffff;
+    --ink-1: #ededed;
+    --ink-2: #9b9b9b;
+    --ink-3: #5e5e5e;
+
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(223,253,82,0.22);
+
+    --lime: #dffd52;
+    --lime-deep: #b8d63f;
+    --lime-soft: rgba(223,253,82,0.14);
+    --lime-glow: rgba(223,253,82,0.55);
+
+    --grad-primary: linear-gradient(135deg, #dffd52 0%, #ffffff 100%);
+    --grad-cool:    linear-gradient(135deg, #dffd52 0%, #b8d63f 60%, #6e8a1c 100%);
+    --grad-soft:    linear-gradient(135deg, rgba(223,253,82,.18), rgba(223,253,82,.04));
+
+    --title-size:   clamp(1.6rem, 4.6vw, 4rem);
+    --h2-size:      clamp(1.2rem, 3vw, 2.25rem);
+    --h3-size:      clamp(0.95rem, 1.6vw, 1.25rem);
+    --body-size:    clamp(0.78rem, 1.05vw, 1rem);
+    --small-size:   clamp(0.65rem, 0.85vw, 0.82rem);
+    --micro-size:   clamp(0.55rem, 0.7vw, 0.7rem);
+
+    --slide-padding: clamp(1.25rem, 4vw, 4.5rem);
+    --content-gap:   clamp(0.6rem, 1.6vw, 1.6rem);
+    --element-gap:   clamp(0.35rem, 0.9vw, 0.9rem);
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+
+    --ease-out: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ===========================================
+   BASE
+   =========================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; overflow-x: hidden; margin: 0; padding: 0; }
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    color: var(--ink-1);
+    background: var(--bg-0);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+}
+
+::selection { background: var(--lime); color: var(--bg-0); }
+
+/* ===========================================
+   SLIDE
+   =========================================== */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    background: var(--bg-0);
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(80% 60% at 50% 50%, black 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    position: relative;
+    z-index: 2;
+}
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Manrope', sans-serif;
+    font-weight: 600;
+    color: var(--ink-0);
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+}
+h1 { font-size: var(--title-size); font-weight: 700; letter-spacing: -0.035em; }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); font-weight: 600; }
+p { margin: 0; color: var(--ink-2); font-size: var(--body-size); }
+
+.eyebrow {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: var(--small-size);
+    font-weight: 500;
+    color: var(--lime);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+}
+.eyebrow::before {
+    content: "";
+    width: 1.6em;
+    height: 1px;
+    background: var(--lime);
+    box-shadow: 0 0 6px var(--lime-glow);
+}
+
+.lime-text { color: var(--lime); }
+
+.gradient-text {
+    background: var(--grad-cool);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lead {
+    font-size: clamp(0.9rem, 1.3vw, 1.25rem);
+    color: var(--ink-1);
+    max-width: 60ch;
+    line-height: 1.5;
+}
+
+/* ===========================================
+   ATMOSPHERE
+   =========================================== */
+.aurora {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+    animation: drift 22s ease-in-out infinite alternate;
+}
+.aurora.lime {
+    width: 50vmin; height: 50vmin;
+    background: radial-gradient(circle, rgba(223,253,82,.18) 0%, transparent 70%);
+    top: -10%; left: -8%;
+}
+.aurora.white {
+    width: 45vmin; height: 45vmin;
+    background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+    bottom: -12%; right: -8%;
+    animation-delay: -8s;
+}
+
+@keyframes drift {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(4vmin,-3vmin) scale(1.08); }
+    100% { transform: translate(-3vmin,3vmin) scale(0.96); }
+}
+
+.noise {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    opacity: .04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ===========================================
+   NAV / CHROME
+   =========================================== */
+.brand {
+    position: fixed;
+    top: clamp(.8rem, 1.6vw, 1.6rem);
+    left: clamp(1rem, 2vw, 2.4rem);
+    z-index: 50;
+    display: flex; align-items: center; gap: .55rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: var(--small-size);
+    letter-spacing: 0.16em;
+    color: var(--ink-0);
+    text-transform: uppercase;
+}
+.brand-mark {
+    width: 1.6em; height: 1.6em;
+    border-radius: 5px;
+    background: var(--lime);
+    box-shadow: 0 0 18px rgba(223,253,82,.45);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--bg-0);
+    font-size: 0.85em;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+.brand-mark::after { content: "T6"; }
+
+.progress {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: rgba(255,255,255,0.04);
+    z-index: 60;
+}
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--lime);
+    box-shadow: 0 0 12px var(--lime-glow);
+    transition: width .35s var(--ease-out);
+}
+
+.slide-counter {
+    position: fixed;
+    bottom: clamp(.8rem, 1.6vw, 1.6rem);
+    right: clamp(1rem, 2vw, 2.4rem);
+    z-index: 50;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--small-size);
+    color: var(--ink-3);
+    letter-spacing: 0.1em;
+}
+.slide-counter strong { color: var(--ink-0); font-weight: 600; }
+
+.nav-arrows {
+    position: fixed;
+    bottom: clamp(.8rem, 1.6vw, 1.6rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex; gap: .5rem;
+}
+.nav-arrows button {
+    appearance: none;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    color: var(--ink-1);
+    width: 38px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .25s var(--ease-out);
+    font-size: 14px;
+    backdrop-filter: blur(12px);
+}
+.nav-arrows button:hover {
+    background: rgba(223,253,82,.10);
+    border-color: rgba(223,253,82,.4);
+    color: var(--lime);
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: clamp(.8rem, 1.6vw, 1.6rem);
+    left: clamp(1rem, 2vw, 2.4rem);
+    z-index: 50;
+    color: var(--ink-3);
+    font-size: var(--micro-size);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+}
+kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--ink-1);
+    margin: 0 2px;
+}
+
+/* ===========================================
+   REUSABLE COMPONENTS
+   =========================================== */
+.glass {
+    background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(14px);
+    position: relative;
+    overflow: hidden;
+}
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(223,253,82,.30), rgba(255,255,255,0) 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+    opacity: .6;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: .35em .8em;
+    font-size: var(--small-size);
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-1);
+    background: rgba(223,253,82,.06);
+    border: 1px solid rgba(223,253,82,.25);
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+}
+.chip .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 8px var(--lime-glow);
+}
+
+/* ===========================================
+   GRID HELPERS
+   =========================================== */
+.row { display: flex; gap: var(--content-gap); }
+.col { display: flex; flex-direction: column; gap: var(--content-gap); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--content-gap); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--content-gap); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, 1vw, 1rem); }
+.grid-2-3 { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap: var(--content-gap); }
+.grid-3-2 { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: var(--content-gap); }
+
+@media (max-width: 900px) {
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-2-3, .grid-3-2 { grid-template-columns: 1fr; }
+}
+
+/* ===========================================
+   REVEAL ANIMATIONS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+}
+.slide.is-active .reveal { opacity: 1; transform: none; }
+.slide.is-active .reveal[data-delay="1"]  { transition-delay: .08s; }
+.slide.is-active .reveal[data-delay="2"]  { transition-delay: .16s; }
+.slide.is-active .reveal[data-delay="3"]  { transition-delay: .24s; }
+.slide.is-active .reveal[data-delay="4"]  { transition-delay: .32s; }
+.slide.is-active .reveal[data-delay="5"]  { transition-delay: .40s; }
+.slide.is-active .reveal[data-delay="6"]  { transition-delay: .48s; }
+.slide.is-active .reveal[data-delay="7"]  { transition-delay: .56s; }
+.slide.is-active .reveal[data-delay="8"]  { transition-delay: .64s; }
+
+/* ===========================================
+   SLIDE 1 — COVER
+   =========================================== */
+.cover-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+.cover-title {
+    font-size: clamp(2rem, 5.2vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    max-width: 20ch;
+}
+.cover-meta {
+    display: flex; gap: .6rem; flex-wrap: wrap;
+    margin-top: clamp(.8rem, 1.6vw, 1.4rem);
+    color: var(--ink-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--small-size);
+    letter-spacing: 0.1em;
+}
+.cover-meta .sep { color: var(--lime); opacity: .7; }
+
+.cover-rings {
+    position: absolute;
+    right: -12vmin; top: 50%;
+    width: 80vmin; height: 80vmin;
+    transform: translateY(-50%);
+    z-index: 0;
+    pointer-events: none;
+    opacity: .8;
+}
+.cover-rings .ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(223,253,82,.16);
+    border-radius: 50%;
+    animation: spin 60s linear infinite;
+}
+.cover-rings .ring::after {
+    content: "";
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 14px var(--lime-glow);
+}
+.cover-rings .ring:nth-child(2) { inset: 12%; animation-duration: 45s; animation-direction: reverse; opacity: .8; }
+.cover-rings .ring:nth-child(3) { inset: 26%; animation-duration: 32s; opacity: .6; }
+.cover-rings .ring:nth-child(4) { inset: 40%; animation-duration: 24s; animation-direction: reverse; opacity: .45; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===========================================
+   INFO CARDS
+   =========================================== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(.5rem, 1vw, 1rem);
+}
+.info-card {
+    padding: clamp(.85rem, 1.5vw, 1.4rem);
+    display: flex; flex-direction: column;
+    gap: .5rem;
+    min-height: 0;
+    transition: transform .35s var(--ease-out), border-color .3s ease, box-shadow .3s ease;
+}
+.info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(223,253,82,.4);
+    box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(223,253,82,.12);
+}
+.info-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--small-size);
+    color: var(--lime);
+    letter-spacing: 0.1em;
+}
+.info-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--ink-0);
+    font-size: clamp(.9rem, 1.3vw, 1.05rem);
+    line-height: 1.2;
+}
+.info-card p { font-size: var(--small-size); }
+
+@media (max-width: 900px) {
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===========================================
+   PILLARS
+   =========================================== */
+.pillar {
+    padding: clamp(1.1rem, 2vw, 1.8rem);
+    display: flex; flex-direction: column;
+    gap: clamp(.6rem, 1.1vh, 1rem);
+    min-height: 0;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+}
+.pillar::after {
+    content: "";
+    position: absolute;
+    top: 0; left: clamp(1.1rem, 2vw, 1.8rem);
+    width: clamp(36px, 5vw, 56px);
+    height: 3px;
+    background: var(--lime);
+    border-radius: 0 0 3px 3px;
+    box-shadow: 0 0 18px rgba(223,253,82,.7);
+}
+.pillar:hover {
+    transform: translateY(-6px);
+    border-color: rgba(223,253,82,.45);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(223,253,82,.15);
+}
+.pillar-num {
+    width: clamp(44px, 5vw, 60px);
+    height: clamp(44px, 5vw, 60px);
+    border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lime);
+    background: rgba(223,253,82,.10);
+    border: 1px solid rgba(223,253,82,.45);
+    box-shadow: inset 0 0 18px rgba(223,253,82,.10), 0 0 28px rgba(223,253,82,.2);
+}
+.pillar h3 { font-size: clamp(1.05rem, 1.55vw, 1.4rem); line-height: 1.15; }
+.pillar p { font-size: var(--small-size); line-height: 1.5; }
+
+/* ===========================================
+   CASE STEPS (checklists)
+   =========================================== */
+.case-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column;
+    gap: clamp(.35rem, .8vh, .65rem);
+}
+.case-steps li {
+    display: flex; align-items: flex-start; gap: .65rem;
+    padding: clamp(.5rem,.9vh,.75rem) clamp(.7rem,1.1vw,1rem);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.05);
+    font-size: var(--small-size);
+    color: var(--ink-1);
+    line-height: 1.4;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.case-steps li:hover {
+    background: rgba(223,253,82,.07);
+    border-color: rgba(223,253,82,.3);
+    transform: translateX(2px);
+}
+.case-steps .ico {
+    flex: 0 0 auto;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(223,253,82,.18);
+    border: 1px solid rgba(223,253,82,.5);
+    color: var(--lime);
+    font-size: 10px; font-weight: 700;
+    line-height: 1;
+    margin-top: 1px;
+}
+.case-steps strong { color: var(--ink-0); font-weight: 600; }
+
+/* ===========================================
+   EXCHANGE FLOW (o acordo)
+   =========================================== */
+.hitl-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(.4rem, .8vw, .8rem);
+    align-items: stretch;
+}
+.hitl-step {
+    padding: clamp(.65rem, 1.1vw, 1rem);
+    display: flex; flex-direction: column;
+    gap: .3rem;
+    text-align: center;
+    align-items: center;
+    position: relative;
+}
+.hitl-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: calc(-1 * clamp(.5rem, .9vw, .9rem));
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--lime);
+    font-size: clamp(.8rem, 1.2vw, 1.1rem);
+    z-index: 3;
+}
+.hitl-step .info-title { font-size: clamp(.72rem, 1vw, .9rem); }
+.hitl-step p { font-size: var(--micro-size); line-height: 1.4; }
+.hitl-step.human {
+    border-color: rgba(223,253,82,.5);
+    box-shadow: 0 0 0 1px rgba(223,253,82,.2), 0 0 30px rgba(223,253,82,.08);
+}
+.hitl-icon {
+    width: clamp(28px, 3vw, 38px); height: clamp(28px, 3vw, 38px);
+    border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(223,253,82,.1);
+    border: 1px solid rgba(223,253,82,.35);
+    font-size: clamp(.85rem, 1.3vw, 1.15rem);
+}
+
+@media (max-width: 900px) {
+    .hitl-flow { grid-template-columns: 1fr; gap: .35rem; }
+    .hitl-step {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: .6rem;
+        padding: .45rem .7rem;
+    }
+    .hitl-step p { display: none; }
+    .hitl-step:not(:last-child)::after { content: none; }
+}
+
+/* ===========================================
+   EXCHANGE TABLE (dá / recebe)
+   =========================================== */
+.uc-table {
+    display: flex; flex-direction: column;
+    gap: clamp(.3rem, .7vh, .55rem);
+}
+.uc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(.6rem, 1.2vw, 1.2rem);
+    padding: clamp(.45rem,.9vh,.7rem) clamp(.7rem,1.2vw,1.1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,.02);
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.uc-row:hover {
+    background: rgba(223,253,82,.06);
+    border-color: rgba(223,253,82,.3);
+    transform: translateX(3px);
+}
+.uc-give, .uc-get {
+    font-size: var(--small-size);
+    line-height: 1.4;
+    color: var(--ink-1);
+}
+.uc-give strong, .uc-get strong { color: var(--ink-0); }
+.uc-get { border-left: 1px solid var(--line); padding-left: clamp(.6rem, 1.2vw, 1.2rem); }
+.uc-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(.6rem, 1.2vw, 1.2rem);
+    padding: 0 clamp(.7rem,1.2vw,1.1rem);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--micro-size);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--lime);
+}
+.uc-head span:last-child { padding-left: clamp(.6rem, 1.2vw, 1.2rem); }
+
+.badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--micro-size);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .3em .75em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+.badge.hi   { color: var(--lime); border-color: rgba(223,253,82,.45); background: rgba(223,253,82,.08); }
+
+/* ===========================================
+   INVESTMENT
+   =========================================== */
+.invest-card {
+    padding: clamp(1rem, 1.8vw, 1.6rem);
+    display: flex; flex-direction: column;
+    gap: clamp(.4rem, .9vh, .7rem);
+    min-height: 0;
+}
+.invest-card.featured {
+    border-color: rgba(223,253,82,.4);
+    box-shadow: 0 0 0 1px rgba(223,253,82,.15), 0 24px 70px rgba(0,0,0,.5);
+}
+.card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--micro-size);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--lime);
+}
+.invest-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    color: var(--lime);
+    line-height: 1;
+}
+.invest-note { font-size: var(--small-size); color: var(--ink-2); line-height: 1.45; }
+.invest-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.invest-list li {
+    display: flex; gap: .5rem; align-items: flex-start;
+    font-size: var(--small-size);
+    color: var(--ink-1);
+    line-height: 1.4;
+}
+.invest-list li::before {
+    content: "✓";
+    color: var(--lime);
+    font-weight: 700;
+    flex: 0 0 auto;
+}
+
+/* big equity number */
+.equity {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(.6rem, 1.2vw, 1.2rem);
+    flex-wrap: wrap;
+}
+.equity-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(3.4rem, 9vw, 8rem);
+    line-height: .95;
+    color: var(--lime);
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 60px rgba(223,253,82,.25);
+}
+.equity-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--small-size);
+    color: var(--ink-2);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    max-width: 22ch;
+    line-height: 1.5;
+}
+
+/* ===========================================
+   CLOSING STATEMENT
+   =========================================== */
+.statement {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.4rem, 3.4vw, 3rem);
+    font-weight: 600;
+    color: var(--ink-0);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 26ch;
+}
+
+/* ===========================================
+   SHORT-HEIGHT / SMALL-SCREEN SAFETY
+   =========================================== */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+    .keyboard-hint, .nav-arrows, .cover-rings { display: none; }
+}
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+    .lead { font-size: clamp(.7rem, 1.6vw, .9rem); }
+}
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .cover-rings { display: none; }
+    .uc-row { grid-template-columns: 1fr; }
+    .uc-get { border-left: none; padding-left: 0; border-top: 1px dashed var(--line); padding-top: .4rem; }
+    .uc-head { display: none; }
+    .equity-value { font-size: clamp(2.6rem, 18vw, 4rem); }
+}
+
+/* compact mode */
+@media (max-width: 600px), (max-height: 500px) {
+    .info-card { padding: .6rem .75rem; gap: .3rem; }
+    .info-card p { font-size: clamp(.58rem, 2.4vw, .7rem); }
+    .pillar { padding: .7rem .85rem; gap: .4rem; }
+    .pillar p { font-size: clamp(.6rem, 2.6vw, .72rem); }
+    .pillar-num { width: 32px; height: 32px; font-size: .95rem; border-radius: 9px; }
+    .pillar h3 { font-size: clamp(.85rem, 3vw, 1rem); }
+    .case-steps li { padding: .35rem .55rem; }
+    .uc-row { padding: .35rem .6rem; }
+    .invest-card { padding: .7rem .85rem; gap: .35rem; }
+}
+
+@media (max-height: 500px) {
+    .lead { display: none; }
+    .info-card p, .pillar p { display: none; }
+    .hitl-step p { display: none; }
+    .hitl-flow { gap: .3rem; grid-template-columns: repeat(4, 1fr); }
+    .hitl-step { padding: .3rem .5rem; }
+    .grid-2, .grid-3, .grid-4 { gap: .4rem; }
+    .invest-list li { font-size: clamp(.58rem, 1.6vh, .7rem); }
+    .invest-note { font-size: clamp(.58rem, 1.6vh, .7rem); }
+    .statement { font-size: clamp(1rem, 4vh, 1.6rem); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="brand"><span class="brand-mark"></span><span>TeamSix</span></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div class="slide-counter"><strong id="slideCurrent">01</strong> / <span id="slideTotal">08</span></div>
+<div class="keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd> navegar</div>
+<nav class="nav-arrows">
+    <button id="prevBtn" aria-label="Slide anterior">↑</button>
+    <button id="nextBtn" aria-label="Próximo slide">↓</button>
+</nav>
+
+<main>
+
+<!-- ============================================
+     SLIDE 1 — COVER
+     ============================================ -->
+<section class="slide" id="s1">
+    <div class="cover-rings" aria-hidden="true">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    </div>
+    <div class="aurora lime" style="opacity:.5"></div>
+    <div class="aurora white"></div>
+    <div class="noise"></div>
+    <div class="slide-content">
+        <div class="cover-content">
+            <div class="eyebrow reveal">Proposta TeamSix · Orb · Sociedade · 2026</div>
+            <h1 class="cover-title reveal" data-delay="1" style="margin-top: clamp(.6rem,1.4vw,1rem);">
+                Uma sociedade para <span class="lime-text">acelerar a Orb</span>.
+            </h1>
+            <p class="lead reveal" data-delay="2" style="margin-top: clamp(.8rem,1.6vw,1.4rem);">
+                A TeamSix assume estrutura, equipe e custos operacionais chave da Orb — <strong style="color:var(--ink-0)">investindo diretamente no negócio</strong> em troca de participação societária e crescimento conjunto.
+            </p>
+            <div class="cover-meta reveal" data-delay="3">
+                <span>ESTRUTURA COMPLETA</span>
+                <span class="sep">·</span>
+                <span>~R$ 30 MIL/MÊS DE INVESTIMENTO</span>
+                <span class="sep">·</span>
+                <span>PARCERIA DE LONGO PRAZO</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 2 — POR QUE ESTA SOCIEDADE
+     ============================================ -->
+<section class="slide" id="s2">
+    <div class="aurora lime"></div>
+    <div class="slide-content">
+        <div class="col" style="height:100%; justify-content:center;">
+            <div class="reveal">
+                <div class="eyebrow">01 · A tese</div>
+                <h2 style="margin-top:.5rem; max-width:32ch;">Por que sociedade — e não <span class="lime-text">apenas prestação de serviço</span>.</h2>
+            </div>
+            <div class="grid-3">
+                <div class="glass pillar reveal" data-delay="2">
+                    <span class="pillar-num">1</span>
+                    <h3>A Orb precisa de estrutura, não de fornecedor</h3>
+                    <p>Suporte, financeiro, fiscal e fábrica de desenvolvimento são áreas caras de montar sozinho. A TeamSix já tem tudo isso operando — e coloca à disposição da Orb desde o dia um.</p>
+                </div>
+                <div class="glass pillar reveal" data-delay="3">
+                    <span class="pillar-num">2</span>
+                    <h3>Pele em jogo dos dois lados</h3>
+                    <p>Como sócia, a TeamSix investe capital, time e estrutura própria. O retorno vem do crescimento da Orb — os incentivos ficam alinhados de verdade.</p>
+                </div>
+                <div class="glass pillar reveal" data-delay="4">
+                    <span class="pillar-num">3</span>
+                    <h3>Crescimento em duas vias</h3>
+                    <p>A Orb ganha músculo operacional; a TeamSix ganha um canal de crescimento e novas portas para projetos de IA. Uma parceria que gera valor nos dois sentidos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 3 — O QUE A TEAMSIX FORNECE
+     ============================================ -->
+<section class="slide" id="s3">
+    <div class="aurora white"></div>
+    <div class="slide-content">
+        <div class="col">
+            <div class="reveal">
+                <div class="eyebrow">02 · O que a TeamSix fornece</div>
+                <h2 style="margin-top:.5rem; max-width:34ch;">Estrutura completa para a operação — <span class="lime-text">desde o primeiro dia</span>.</h2>
+            </div>
+            <div class="info-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="glass info-card reveal" data-delay="2">
+                    <div class="info-num">01 · Pessoas</div>
+                    <div class="info-title">Absorção do Luan</div>
+                    <p>A TeamSix assume o custo do Luan, com salário de <strong style="color:var(--ink-0)">R$ 15 mil/mês</strong>, até que o centro de custo da Orb consiga absorver integralmente essa despesa.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="3">
+                    <div class="info-num">02 · Suporte</div>
+                    <div class="info-title">Estrutura de atendimento</div>
+                    <p>Disponibilização da estrutura de suporte da TeamSix para o atendimento aos clientes da Orb.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="4">
+                    <div class="info-num">03 · Financeiro</div>
+                    <div class="info-title">Cobrança e ajuste fiscal</div>
+                    <p>Estrutura financeira completa para cobrança dos clientes e ajuste fiscal da empresa.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="5">
+                    <div class="info-num">04 · Fábrica</div>
+                    <div class="info-title">Estrutura física e equipe</div>
+                    <p>Fábrica física e equipe de desenvolvimento da TeamSix para executar o trabalho da Orb.</p>
+                </div>
+            </div>
+            <div class="grid-3-2">
+                <div class="glass invest-card featured reveal" data-delay="6">
+                    <span class="card-tag">Investimento mensal estimado</span>
+                    <div class="equity" style="gap:.6rem;">
+                        <span class="invest-value">≈ R$ 30 mil<span style="font-size:.45em; color:var(--ink-2); font-weight:500;">/mês</span></span>
+                    </div>
+                    <p class="invest-note">Considerando todos os itens acima — pessoas, suporte, financeiro e fábrica — assumidos diretamente pela TeamSix.</p>
+                </div>
+                <div class="glass invest-card reveal" data-delay="7">
+                    <span class="card-tag">Caráter do investimento</span>
+                    <ul class="invest-list">
+                        <li>Custo assumido pela TeamSix enquanto a Orb amadurece</li>
+                        <li>Transição gradual conforme o centro de custo da Orb evoluir</li>
+                        <li>Sem repasse: é investimento de sócio, não fatura de fornecedor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 4 — O QUE PEDIMOS: EQUITY
+     ============================================ -->
+<section class="slide" id="s4">
+    <div class="aurora lime"></div>
+    <div class="slide-content">
+        <div class="col" style="height:100%; justify-content:center;">
+            <div class="reveal">
+                <div class="eyebrow">03 · O que pedimos</div>
+                <h2 style="margin-top:.5rem;">Nossa contrapartida pela <span class="lime-text">estrutura e pelo risco</span>.</h2>
+            </div>
+            <div class="grid-3-2" style="align-items:center;">
+                <div class="col reveal" data-delay="2" style="gap:.8rem;">
+                    <div class="equity">
+                        <span class="equity-value">40%</span>
+                        <span class="equity-caption">de participação societária na Orb</span>
+                    </div>
+                    <p class="lead">Percentual proposto em função dos <strong style="color:var(--ink-0)">investimentos realizados</strong>, do <strong style="color:var(--ink-0)">tempo de retorno</strong> esperado e do <strong style="color:var(--ink-0)">custo de oportunidade</strong> da TeamSix ao alocar estrutura própria na operação.</p>
+                </div>
+                <ul class="case-steps reveal" data-delay="3">
+                    <li><span class="ico">1</span><span><strong>Plano comercial de expansão:</strong> a Orb nos indica um plano comercial, para juntos desenharmos uma estrutura de growth.</span></li>
+                    <li><span class="ico">2</span><span><strong>Apoio do Crica:</strong> ajuda tanto dentro da Orb quanto na abertura de portas para projetos de IA que a TeamSix venha a ter.</span></li>
+                    <li><span class="ico">✓</span><span>Percentuais e condições são <strong>base de discussão inicial</strong> — ajustáveis no alinhamento entre as partes.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 5 — O ACORDO EM UMA LINHA (FLOW)
+     ============================================ -->
+<section class="slide" id="s5">
+    <div class="aurora white"></div>
+    <div class="slide-content">
+        <div class="col">
+            <div class="reveal">
+                <div class="eyebrow">04 · Como funciona</div>
+                <h2 style="margin-top:.5rem; max-width:34ch;">O ciclo da sociedade, <span class="lime-text">do investimento ao retorno</span>.</h2>
+            </div>
+            <div class="hitl-flow">
+                <div class="glass hitl-step reveal" data-delay="2">
+                    <span class="hitl-icon">⚙</span>
+                    <div class="info-title">TeamSix investe</div>
+                    <p>Pessoas, suporte, financeiro e fábrica — ~R$ 30 mil/mês</p>
+                </div>
+                <div class="glass hitl-step reveal" data-delay="3">
+                    <span class="hitl-icon">▲</span>
+                    <div class="info-title">Orb acelera</div>
+                    <p>Operação ganha músculo sem custo de estruturação</p>
+                </div>
+                <div class="glass hitl-step human reveal" data-delay="4">
+                    <span class="hitl-icon">⇄</span>
+                    <div class="info-title">Growth conjunto</div>
+                    <p>Plano comercial da Orb + estrutura de growth desenhada juntos</p>
+                </div>
+                <div class="glass hitl-step reveal" data-delay="5">
+                    <span class="hitl-icon">✓</span>
+                    <div class="info-title">Retorno para os dois</div>
+                    <p>Orb cresce · TeamSix participa dos resultados e abre novas portas de IA</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="glass info-card reveal" data-delay="6">
+                    <div class="info-num">Enquanto isso, na Orb</div>
+                    <p>Foco total em produto e vendas. Suporte, cobrança, fiscal e capacidade de desenvolvimento passam a ser problema da TeamSix.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="7">
+                    <div class="info-num">Enquanto isso, na TeamSix</div>
+                    <p>Participação em um negócio com potencial de crescimento e um novo canal para projetos de IA — com estrutura que já existe e está paga.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 6 — RESUMO DÁ / RECEBE
+     ============================================ -->
+<section class="slide" id="s6">
+    <div class="aurora lime"></div>
+    <div class="slide-content">
+        <div class="col">
+            <div class="reveal">
+                <div class="eyebrow">05 · Resumo da sociedade</div>
+                <h2 style="margin-top:.5rem;">O acordo, <span class="lime-text">lado a lado</span>.</h2>
+            </div>
+            <div class="uc-table">
+                <div class="uc-head reveal" data-delay="1">
+                    <span>TeamSix fornece</span>
+                    <span>Em contrapartida</span>
+                </div>
+                <div class="uc-row reveal" data-delay="2">
+                    <span class="uc-give"><strong>Absorção do Luan</strong> — salário de R$ 15 mil/mês até o centro de custo da Orb absorver</span>
+                    <span class="uc-get"><strong>40% de participação societária</strong> na Orb</span>
+                </div>
+                <div class="uc-row reveal" data-delay="3">
+                    <span class="uc-give"><strong>Estrutura de suporte</strong> para atendimento aos clientes</span>
+                    <span class="uc-get"><strong>Plano comercial de expansão</strong> indicado pela Orb</span>
+                </div>
+                <div class="uc-row reveal" data-delay="4">
+                    <span class="uc-give"><strong>Estrutura financeira</strong> para cobrança e ajuste fiscal</span>
+                    <span class="uc-get"><strong>Estrutura de growth</strong> desenhada em conjunto</span>
+                </div>
+                <div class="uc-row reveal" data-delay="5">
+                    <span class="uc-give"><strong>Fábrica física e equipe</strong> para desenvolver o trabalho</span>
+                    <span class="uc-get"><strong>Apoio do Crica</strong> — na Orb e abrindo portas para projetos de IA da TeamSix</span>
+                </div>
+                <div class="uc-row reveal" data-delay="6" style="border-color: rgba(223,253,82,.35); background: rgba(223,253,82,.05);">
+                    <span class="uc-give"><strong style="color:var(--lime)">Investimento mensal total: ≈ R$ 30 mil</strong></span>
+                    <span class="uc-get"><strong style="color:var(--lime)">Parceria de longo prazo com incentivos alinhados</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 7 — PRÓXIMOS PASSOS
+     ============================================ -->
+<section class="slide" id="s7">
+    <div class="aurora white"></div>
+    <div class="slide-content">
+        <div class="col">
+            <div class="reveal">
+                <div class="eyebrow">06 · Próximos passos</div>
+                <h2 style="margin-top:.5rem; max-width:34ch;">Iniciar a estrutura <span class="lime-text">dessa forma</span> — e evoluir juntos.</h2>
+            </div>
+            <div class="grid-4">
+                <div class="glass info-card reveal" data-delay="2" style="text-align:center; align-items:center;">
+                    <div class="info-num">Passo 1</div>
+                    <div class="info-title">Alinhamento</div>
+                    <p>Conversa sobre os termos desta proposta — percentuais, valores e expectativas.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="3" style="text-align:center; align-items:center;">
+                    <div class="info-num">Passo 2</div>
+                    <div class="info-title">Plano comercial</div>
+                    <p>Orb apresenta o plano de expansão para desenharmos a estrutura de growth.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="4" style="text-align:center; align-items:center;">
+                    <div class="info-num">Passo 3</div>
+                    <div class="info-title">Formalização</div>
+                    <p>Contrato social / acordo de quotistas refletindo a sociedade.</p>
+                </div>
+                <div class="glass info-card reveal" data-delay="5" style="text-align:center; align-items:center;">
+                    <div class="info-num">Passo 4</div>
+                    <div class="info-title">Integração</div>
+                    <p>Início da absorção de estrutura pela TeamSix e operação conjunta.</p>
+                </div>
+            </div>
+            <ul class="case-steps reveal" data-delay="6">
+                <li><span class="ico">✓</span><span>Investimento mensal <strong>revisado periodicamente</strong> conforme evolução do centro de custo da Orb.</span></li>
+                <li><span class="ico">✓</span><span>A absorção de custos (ex.: salário do Luan) é <strong>transitória</strong> — até a Orb ter capacidade de assumi-los integralmente.</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================
+     SLIDE 8 — ENCERRAMENTO
+     ============================================ -->
+<section class="slide" id="s8">
+    <div class="cover-rings" aria-hidden="true" style="left:-12vmin; right:auto; opacity:.5;">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    </div>
+    <div class="aurora lime"></div>
+    <div class="aurora white"></div>
+    <div class="noise"></div>
+    <div class="slide-content" style="justify-content:center; align-items:center; text-align:center;">
+        <div class="eyebrow reveal" style="justify-content:center;">07 · Vamos juntos</div>
+        <p class="statement reveal" data-delay="1" style="margin-top: clamp(.8rem, 2vw, 1.6rem);">
+            A estrutura já existe.<br/>
+            O investimento está na mesa.<br/>
+            <span class="lime-text">Falta só começar.</span>
+        </p>
+        <div class="cover-meta reveal" data-delay="2" style="justify-content:center;">
+            <span>REUNIÃO DE ALINHAMENTO</span>
+            <span class="sep">·</span>
+            <span>PLANO COMERCIAL DA ORB</span>
+            <span class="sep">·</span>
+            <span>FORMALIZAÇÃO DA SOCIEDADE</span>
+        </div>
+        <div class="reveal" data-delay="3" style="margin-top: clamp(1rem, 2.4vw, 2rem); display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center;">
+            <span class="chip"><span class="dot"></span>comercial@teamsix.tech</span>
+            <span class="chip"><span class="dot"></span>teamsix.tech</span>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<script>
+class Presentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.current = 0;
+        this.total = this.slides.length;
+        this.progress = document.getElementById('progressBar');
+        this.counter = document.getElementById('slideCurrent');
+        document.getElementById('slideTotal').textContent = String(this.total).padStart(2, '0');
+
+        this.touchStartY = null;
+        this.wheelLock = false;
+
+        this.bindEvents();
+        this.initObserver();
+        this.update();
+    }
+
+    bindEvents() {
+        document.getElementById('prevBtn').addEventListener('click', () => this.go(-1));
+        document.getElementById('nextBtn').addEventListener('click', () => this.go(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+                e.preventDefault(); this.go(1);
+            } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+                e.preventDefault(); this.go(-1);
+            } else if (e.key === 'Home') {
+                e.preventDefault(); this.goTo(0);
+            } else if (e.key === 'End') {
+                e.preventDefault(); this.goTo(this.total - 1);
+            }
+        });
+
+        let wheelTimer = null;
+        window.addEventListener('wheel', (e) => {
+            if (this.wheelLock) return;
+            if (Math.abs(e.deltaY) < 30) return;
+            this.wheelLock = true;
+            this.go(e.deltaY > 0 ? 1 : -1);
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => { this.wheelLock = false; }, 700);
+        }, { passive: true });
+
+        window.addEventListener('touchstart', (e) => {
+            this.touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+            if (this.touchStartY === null) return;
+            const dy = this.touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(dy) > 50) this.go(dy > 0 ? 1 : -1);
+            this.touchStartY = null;
+        }, { passive: true });
+
+        let scrollTimer = null;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => this.syncFromScroll(), 80);
+        }, { passive: true });
+    }
+
+    initObserver() {
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.intersectionRatio > 0.55) {
+                    entry.target.classList.add('is-active');
+                    const idx = this.slides.indexOf(entry.target);
+                    if (idx !== -1) {
+                        this.current = idx;
+                        this.updateMeta();
+                    }
+                }
+            });
+        }, { threshold: [0.55, 0.8] });
+        this.slides.forEach((s) => obs.observe(s));
+    }
+
+    go(direction) {
+        const next = Math.max(0, Math.min(this.total - 1, this.current + direction));
+        this.goTo(next);
+    }
+
+    goTo(index) {
+        this.current = index;
+        this.slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.update();
+    }
+
+    syncFromScroll() {
+        const idx = this.slides.findIndex((s) => {
+            const rect = s.getBoundingClientRect();
+            return rect.top >= -window.innerHeight / 2 && rect.top < window.innerHeight / 2;
+        });
+        if (idx !== -1 && idx !== this.current) {
+            this.current = idx;
+            this.updateMeta();
+        }
+    }
+
+    updateMeta() {
+        this.counter.textContent = String(this.current + 1).padStart(2, '0');
+        this.progress.style.width = `${((this.current + 1) / this.total) * 100}%`;
+    }
+
+    update() {
+        this.updateMeta();
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    new Presentation();
+    document.querySelector('.slide')?.classList.add('is-active');
+});
+</script>
+
+</body>
+</html>
